@@ -114,7 +114,15 @@ Aplikácia je postavená na frameworku [Vaííčko](https://github.com/thevajko/
 
 **Implementované stránky**
 - Úvodná stránka – `?c=home`
-- Detail platne – `?c=record&a=detail`
+- Katalóg platní (zoznam z databázy) – `?c=record`
+- Detail platne – `?c=record&a=detail&id=1`
+- Pridanie platne – `?c=record&a=add`
+- Úprava platne – `?c=record&a=edit&id=1`
 - Administrácia (po prihlásení, testovací účet `admin` / `admin`) – `?c=admin`
 
 Statická HTML/CSS verzia z úlohy 4 je ponechaná v priečinku `html`.
+
+**Databáza**
+SQL skript `docker/sql/01_records.sql` vytvorí tabuľku `records` a vloží ukážkové platne. Docker ho spustí automaticky
+pri prvom štarte databázy. Ak databáza už existovala, je potrebné ju vytvoriť znova príkazom `docker compose down -v`
+a potom `docker compose up` (v priečinku `docker`).

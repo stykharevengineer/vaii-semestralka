@@ -1,25 +1,27 @@
 <?php
-// Detail platne – prevzaté z html/detail.html (vygenerované pomocou AI)
+// Detail platne – údaje sa načítajú z databázy (vygenerované pomocou AI)
 
+/** @var \App\Models\Record $record */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
 
 <!-- Navigačná cesta -->
 <nav class="breadcrumb" aria-label="Navigačná cesta">
-    <a href="<?= $link->url('record.detail') ?>">Katalóg</a> › <a href="#">Rock</a> › <span>Abbey Road</span>
+    <a href="<?= $link->url('record.index') ?>">Katalóg</a> › <span><?= e($record->getTitle()) ?></span>
 </nav>
 
 <!-- Informácie o platni -->
 <article class="record">
-    <img src="<?= $link->asset('images/cover.svg') ?>" alt="Obal platne Abbey Road" class="record-cover">
+    <img src="<?= $link->asset('images/cover.svg') ?>" alt="Obal platne <?= e($record->getTitle()) ?>"
+         class="record-cover">
 
     <div class="record-info">
-        <h1>Abbey Road</h1>
-        <a href="#" class="record-artist">The Beatles</a>
+        <h1><?= e($record->getTitle()) ?></h1>
+        <span class="record-artist"><?= e($record->getArtist()) ?></span>
 
         <div class="tags">
-            <a href="#" class="tag">Rock</a>
-            <span class="tag">1969</span>
+            <span class="tag"><?= e($record->getGenre()) ?></span>
+            <span class="tag"><?= $record->getReleaseYear() ?></span>
         </div>
 
         <p class="rating">
@@ -28,15 +30,15 @@
             <span class="muted">(3 recenzie)</span>
         </p>
 
-        <p>Abbey Road je jedenásty štúdiový album skupiny The Beatles, ktorý vyšiel v septembri 1969.
-            Bol to posledný album, ktorý členovia kapely nahrali spoločne, a dodnes patrí medzi
-            najpredávanejšie a najznámejšie platne v histórii rockovej hudby.</p>
-        <p>Druhá strana platne obsahuje slávne „medley“ – sériu krátkych skladieb, ktoré plynulo
-            prechádzajú jedna do druhej. Platňa je nahraná pri 33 otáčkach za minútu.</p>
+        <p><?= nl2br(e($record->getDescription())) ?></p>
+
+        <div class="record-actions">
+            <a href="<?= $link->url('record.edit', ['id' => $record->getId()]) ?>" class="btn btn-outline">Upraviť platňu</a>
+        </div>
     </div>
 </article>
 
-<!-- Recenzie -->
+<!-- Recenzie sú zatiaľ statické, do databázy sa pridajú v ďalšej úlohe -->
 <section class="reviews">
 
     <form class="review-form card" action="#" method="post">

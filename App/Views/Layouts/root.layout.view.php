@@ -21,6 +21,7 @@ $currentUrl = $link->url([]);
     <link rel="manifest" href="<?= $link->asset('favicons/site.webmanifest') ?>">
     <link rel="shortcut icon" href="<?= $link->asset('favicons/favicon.ico') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/styl.css') ?>">
+    <script src="<?= $link->asset('js/script.js') ?>" defer></script>
 </head>
 <body>
 
@@ -44,8 +45,9 @@ $currentUrl = $link->url([]);
                        class="<?= $currentUrl === $link->url('home.index') ? 'active' : '' ?>">Domov</a>
                 </li>
                 <li>
-                    <a href="<?= $link->url('record.detail') ?>"
-                       class="<?= $currentUrl === $link->url('record.detail') ? 'active' : '' ?>">Katalóg</a>
+                    <!-- Katalóg je aktívny na všetkých stránkach kontroléra record (zoznam, detail, formulár) -->
+                    <a href="<?= $link->url('record.index') ?>"
+                       class="<?= str_starts_with($currentUrl, $link->url('record.index')) ? 'active' : '' ?>">Katalóg</a>
                 </li>
                 <li><a href="#">Interpreti</a></li>
                 <?php if ($user->isLoggedIn()) { ?>
