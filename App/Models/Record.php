@@ -4,11 +4,6 @@ namespace App\Models;
 
 use Framework\Core\Model;
 
-/**
- * Model vinylovej platne – zodpovedá DB tabuľke `records`.
- * Názov tabuľky framework odvodí automaticky: Record -> records.
- * (vygenerované pomocou AI)
- */
 class Record extends Model
 {
     protected ?int $id = null;
@@ -71,5 +66,26 @@ class Record extends Model
     public function setDescription(?string $description): void
     {
         $this->description = $description;
+    }
+
+    /**
+     * @return Review[]
+     */
+    public function getReviews(): array
+    {
+        return $this->getAllRelated(Review::class);
+    }
+
+    public function getAverageRating(): ?float
+    {
+        $reviews = $this->getReviews();
+        if (count($reviews) === 0) {
+            return null;
+        }
+        $sum = 0;
+        foreach ($reviews as $review) {
+            $sum += $review->getRating();
+        }
+        return $sum / count($reviews);
     }
 }

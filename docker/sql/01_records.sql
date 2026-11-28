@@ -1,4 +1,3 @@
--- Tabuľka vinylových platní pre aplikáciu 33 RPM (vygenerované pomocou AI)
 -- Docker tento skript automaticky spustí pri prvom štarte databázy.
 
 -- Kódovanie UTF-8, aby sa správne uložili slovenské znaky (á, ž, ť, ...)

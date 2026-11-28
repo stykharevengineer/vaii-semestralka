@@ -118,11 +118,18 @@ Aplikácia je postavená na frameworku [Vaííčko](https://github.com/thevajko/
 - Detail platne – `?c=record&a=detail&id=1`
 - Pridanie platne – `?c=record&a=add`
 - Úprava platne – `?c=record&a=edit&id=1`
+- Zoznam recenzií (s filtrom podľa platne) – `?c=review`
+- Pridanie recenzie – `?c=review&a=add`
+- Úprava recenzie – `?c=review&a=edit&id=1`
 - Administrácia (po prihlásení, testovací účet `admin` / `admin`) – `?c=admin`
 
 Statická HTML/CSS verzia z úlohy 4 je ponechaná v priečinku `html`.
 
 **Databáza**
-SQL skript `docker/sql/01_records.sql` vytvorí tabuľku `records` a vloží ukážkové platne. Docker ho spustí automaticky
-pri prvom štarte databázy. Ak databáza už existovala, je potrebné ju vytvoriť znova príkazom `docker compose down -v`
+SQL skripty v priečinku `docker/sql` sa spúšťajú automaticky pri prvom štarte databázy (v abecednom poradí):
+- `01_records.sql` – tabuľka `records` (platne) s ukážkovými dátami,
+- `02_reviews.sql` – tabuľka `reviews` (recenzie) s cudzím kľúčom `recordId` → `records.id`
+  (vzťah 1:N, `ON DELETE CASCADE` – pri zmazaní platne sa zmažú aj jej recenzie).
+
+Ak databáza už existovala, je potrebné ju vytvoriť znova príkazom `docker compose down -v`
 a potom `docker compose up` (v priečinku `docker`).

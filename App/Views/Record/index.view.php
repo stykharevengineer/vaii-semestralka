@@ -1,5 +1,4 @@
 <?php
-// Katalóg platní – zoznam záznamov z databázy (vygenerované pomocou AI)
 
 /** @var \App\Models\Record[] $records */
 /** @var \Framework\Support\LinkGenerator $link */
@@ -21,6 +20,7 @@
                 <th>Interpret</th>
                 <th>Žáner</th>
                 <th>Rok</th>
+                <th>Recenzie</th>
                 <th>Akcie</th>
             </tr>
             </thead>
@@ -35,13 +35,17 @@
                     <td data-label="Interpret"><?= e($record->getArtist()) ?></td>
                     <td data-label="Žáner"><?= e($record->getGenre()) ?></td>
                     <td data-label="Rok"><?= $record->getReleaseYear() ?></td>
+                    <td data-label="Recenzie">
+                        <a href="<?= $link->url('review.index', ['recordId' => $record->getId()]) ?>">
+                            <?= count($record->getReviews()) ?>
+                        </a>
+                    </td>
                     <td>
                         <div class="table-actions">
                             <a href="<?= $link->url('record.edit', ['id' => $record->getId()]) ?>"
                                class="btn btn-small btn-outline">Upraviť</a>
-                            <!-- Mazanie cez POST formulár, nie cez obyčajný odkaz -->
                             <form method="post" action="<?= $link->url('record.delete') ?>"
-                                  data-confirm="Naozaj chcete platňu „<?= e($record->getTitle()) ?>“ zmazať?">
+                                  data-confirm="Naozaj chcete platňu „<?= e($record->getTitle()) ?>“ zmazať? Zmažú sa aj všetky jej recenzie.">
                                 <input type="hidden" name="id" value="<?= $record->getId() ?>">
                                 <button type="submit" class="btn btn-small btn-danger">Zmazať</button>
                             </form>

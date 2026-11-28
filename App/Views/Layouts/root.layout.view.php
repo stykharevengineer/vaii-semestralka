@@ -1,11 +1,9 @@
 <?php
-// Spoločné rozloženie aplikácie 33 RPM – prevzaté z html/index.html (vygenerované pomocou AI)
 
 /** @var string $contentHTML */
 /** @var \Framework\Auth\AppUser $user */
 /** @var \Framework\Support\LinkGenerator $link */
 
-// URL aktuálnej stránky – podľa nej sa v menu zvýrazní aktívna položka
 $currentUrl = $link->url([]);
 ?>
 <!DOCTYPE html>
@@ -32,7 +30,6 @@ $currentUrl = $link->url([]);
             <span class="logo-text"><?= App\Configuration::APP_NAME ?></span>
         </a>
 
-        <!-- Checkbox slúži na otváranie mobilného menu bez JavaScriptu -->
         <input type="checkbox" id="menu-toggle" class="menu-toggle">
         <label for="menu-toggle" class="menu-icon" aria-label="Otvoriť menu">
             <span></span><span></span><span></span>
@@ -45,9 +42,12 @@ $currentUrl = $link->url([]);
                        class="<?= $currentUrl === $link->url('home.index') ? 'active' : '' ?>">Domov</a>
                 </li>
                 <li>
-                    <!-- Katalóg je aktívny na všetkých stránkach kontroléra record (zoznam, detail, formulár) -->
                     <a href="<?= $link->url('record.index') ?>"
                        class="<?= str_starts_with($currentUrl, $link->url('record.index')) ? 'active' : '' ?>">Katalóg</a>
+                </li>
+                <li>
+                    <a href="<?= $link->url('review.index') ?>"
+                       class="<?= str_starts_with($currentUrl, $link->url('review.index')) ? 'active' : '' ?>">Recenzie</a>
                 </li>
                 <li><a href="#">Interpreti</a></li>
                 <?php if ($user->isLoggedIn()) { ?>

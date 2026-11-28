@@ -1,6 +1,3 @@
-/* Štýly aplikácie 33 RPM – prevzaté z html/css/style.css (vygenerované pomocou AI) */
-
-/* ===== Premenné (farby) ===== */
 :root {
     --bg: #f6f3ee;
     --surface: #ffffff;
@@ -12,7 +9,6 @@
     --danger: #c0392b;
 }
 
-/* ===== Základ ===== */
 * {
     box-sizing: border-box;
 }
@@ -23,7 +19,6 @@ body {
     line-height: 1.5;
     color: var(--text);
     background: var(--bg);
-    /* pätička bude vždy na spodku stránky */
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -61,7 +56,6 @@ h1, h2 {
     font-size: 0.9rem;
 }
 
-/* ===== Tlačidlá ===== */
 .btn {
     display: inline-block;
     padding: 8px 16px;
@@ -107,7 +101,6 @@ h1, h2 {
     font-size: 0.8rem;
 }
 
-/* ===== Hlavička ===== */
 .site-header {
     background: var(--dark);
     color: #fff;
@@ -130,7 +123,6 @@ h1, h2 {
     font-size: 1.4rem;
 }
 
-/* logo ako malá platňa */
 .logo-disc {
     width: 36px;
     height: 36px;
@@ -184,18 +176,15 @@ h1, h2 {
     color: var(--dark);
 }
 
-/* meno prihláseného používateľa */
 .username {
     font-size: 0.95rem;
 }
 
-/* hamburger je na desktope skrytý */
 .menu-toggle,
 .menu-icon {
     display: none;
 }
 
-/* ===== Pätička ===== */
 .site-footer {
     background: var(--dark);
     color: #bbb;
@@ -213,7 +202,6 @@ h1, h2 {
     gap: 8px;
 }
 
-/* ===== Placeholder (index.html) ===== */
 .placeholder {
     background: var(--surface);
     border: 2px dashed var(--border);
@@ -223,7 +211,6 @@ h1, h2 {
     min-height: 400px;
 }
 
-/* ===== Karta ===== */
 .card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -231,7 +218,6 @@ h1, h2 {
     padding: 16px 20px;
 }
 
-/* ===== Detail platne ===== */
 .breadcrumb {
     font-size: 0.9rem;
     color: var(--muted);
@@ -284,7 +270,6 @@ h1, h2 {
     font-size: 1.3rem;
 }
 
-/* ===== Recenzie ===== */
 .reviews {
     display: grid;
     grid-template-columns: 340px 1fr;
@@ -380,22 +365,18 @@ h1, h2 {
     gap: 6px;
 }
 
-/* ===== Tablet (do 900px) ===== */
 @media (max-width: 900px) {
     .record {
         grid-template-columns: 240px 1fr;
         gap: 24px;
     }
 
-    /* formulár a zoznam recenzií pod sebou */
     .reviews {
         grid-template-columns: 1fr;
     }
 }
 
-/* ===== Mobil (do 700px) ===== */
 @media (max-width: 700px) {
-    /* zobrazí sa hamburger */
     .menu-icon {
         display: flex;
         flex-direction: column;
@@ -411,7 +392,6 @@ h1, h2 {
         border-radius: 2px;
     }
 
-    /* menu je skryté, kým nie je checkbox zaškrtnutý */
     .main-nav {
         display: none;
         width: 100%;
@@ -430,7 +410,6 @@ h1, h2 {
         gap: 12px;
     }
 
-    /* obal platne nad informáciami */
     .record {
         grid-template-columns: 1fr;
     }
@@ -461,7 +440,6 @@ h1, h2 {
     }
 }
 
-/* ===== Katalóg – tabuľka platní ===== */
 .page-head {
     display: flex;
     justify-content: space-between;
@@ -514,7 +492,6 @@ h1, h2 {
     margin: 0;
 }
 
-/* ===== Formulár platne ===== */
 .form-page {
     max-width: 640px;
 }
@@ -564,7 +541,61 @@ h1, h2 {
     margin-top: 20px;
 }
 
-/* ===== Mobil: tabuľka sa zobrazí ako karty ===== */
+.filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-form .form-label {
+    margin: 0;
+}
+
+.filter-form select,
+.record-form select {
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.filter-form select {
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+}
+
+.record-form select {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.review-form input[type="text"] {
+    width: 100%;
+    padding: 9px 10px;
+    margin-bottom: 16px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.review-form button {
+    margin-top: 12px;
+}
+
+.review-actions form {
+    margin: 0;
+}
+
+.review-text-cell {
+    max-width: 360px;
+}
+
 @media (max-width: 700px) {
     .data-table thead {
         display: none;
@@ -588,7 +619,6 @@ h1, h2 {
         padding: 4px 14px;
     }
 
-    /* popis stĺpca pred hodnotou, napr. „Interpret: The Beatles“ */
     .data-table td[data-label]::before {
         content: attr(data-label) ": ";
         color: var(--muted);
