@@ -125,6 +125,13 @@ Aplikácia je postavená na frameworku [Vaííčko](https://github.com/thevajko/
 
 Statická HTML/CSS verzia z úlohy 4 je ponechaná v priečinku `html`.
 
+**JavaScript**
+- `public/js/catalog.js` – trieda `RecordCatalog`: vyhľadávanie v katalógu podľa názvu a interpreta (so zvýraznením
+  zhody, bez ohľadu na diakritiku), filter podľa žánru, zoradenie a počítadlo zobrazených platní – bez obnovenia stránky.
+- `public/js/review-form.js` – triedy `StarRating` (výber hodnotenia hviezdičkami s náhľadom pri prechode myšou)
+  a `CharacterCounter` (priebežné počítadlo znakov recenzie).
+- `public/js/script.js` – potvrdenie pred zmazaním záznamu.
+
 **Databáza**
 SQL skripty v priečinku `docker/sql` sa spúšťajú automaticky pri prvom štarte databázy (v abecednom poradí):
 - `01_records.sql` – tabuľka `records` (platne) s ukážkovými dátami,

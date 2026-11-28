@@ -20,6 +20,8 @@ $currentUrl = $link->url([]);
     <link rel="shortcut icon" href="<?= $link->asset('favicons/favicon.ico') ?>">
     <link rel="stylesheet" href="<?= $link->asset('css/styl.css') ?>">
     <script src="<?= $link->asset('js/script.js') ?>" defer></script>
+    <script src="<?= $link->asset('js/catalog.js') ?>" defer></script>
+    <script src="<?= $link->asset('js/review-form.js') ?>" defer></script>
 </head>
 <body>
 
