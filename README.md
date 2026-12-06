@@ -121,7 +121,33 @@ Aplikácia je postavená na frameworku [Vaííčko](https://github.com/thevajko/
 - Zoznam recenzií (s filtrom podľa platne) – `?c=review`
 - Pridanie recenzie – `?c=review&a=add`
 - Úprava recenzie – `?c=review&a=edit&id=1`
-- Administrácia (po prihlásení, testovací účet `admin` / `admin`) – `?c=admin`
+- Administrácia (len pre správcu) – `?c=admin`
+- Prihlásenie – `?c=auth&a=login`, registrácia – `?c=auth&a=register`
+
+**Testovacie účty**
+
+| Prihlasovacie meno | Heslo | Rola |
+|---|---|---|
+| `admin` | `admin123` | správca (admin) |
+| `stykharev` | `heslo123` | používateľ (user) |
+| `mr_mesko` | `heslo123` | používateľ (user) |
+| `lucia_novak` | `heslo123` | používateľ (user) |
+
+Ide výhradne o testovacie údaje. Heslá sú v databáze uložené ako hash (`password_hash()`).
+
+**Oprávnenia**
+
+| Akcia | Návštevník | Používateľ | Správca |
+|---|---|---|---|
+| Prezeranie katalógu, detailu platne a recenzií | áno | áno | áno |
+| Pridanie recenzie | – | áno | áno |
+| Úprava a zmazanie recenzie | – | len vlastnej | akejkoľvek |
+| Pridanie, úprava a zmazanie platne | – | – | áno |
+| Administrácia | – | – | áno |
+
+Oprávnenia sa kontrolujú na serveri v metóde `authorize()` každého kontroléra, takže chránenú akciu nie je možné
+vykonať ani priamym zadaním URL adresy (neprihlásený používateľ je presmerovaný na prihlásenie, prihlásený bez
+oprávnenia dostane chybu 403).
 
 Statická HTML/CSS verzia z úlohy 4 je ponechaná v priečinku `html`.
 
@@ -133,10 +159,10 @@ Statická HTML/CSS verzia z úlohy 4 je ponechaná v priečinku `html`.
 - `public/js/script.js` – potvrdenie pred zmazaním záznamu.
 
 **Databáza**
-SQL skripty v priečinku `docker/sql` sa spúšťajú automaticky pri prvom štarte databázy (v abecednom poradí):
-- `01_records.sql` – tabuľka `records` (platne) s ukážkovými dátami,
-- `02_reviews.sql` – tabuľka `reviews` (recenzie) s cudzím kľúčom `recordId` → `records.id`
-  (vzťah 1:N, `ON DELETE CASCADE` – pri zmazaní platne sa zmažú aj jej recenzie).
+Priečinok `docker/sql` obsahuje dump databázy `33rpm_dump.sql`, ktorý Docker automaticky importuje pri prvom štarte
+databázy. Obsahuje tabuľky `users`, `records` a `reviews` vrátane cudzích kľúčov
+(`reviews.recordId` → `records.id`, `reviews.userId` → `users.id`, oba s `ON DELETE CASCADE`), ukážkové dáta
+a testovacie účty.
 
 Ak databáza už existovala, je potrebné ju vytvoriť znova príkazom `docker compose down -v`
 a potom `docker compose up` (v priečinku `docker`).

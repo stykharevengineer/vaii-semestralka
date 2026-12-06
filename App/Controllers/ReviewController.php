@@ -2,15 +2,39 @@
 
 namespace App\Controllers;
 
+use App\Core\AppController;
 use App\Models\Record;
 use App\Models\Review;
-use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
-class ReviewController extends BaseController
+class ReviewController extends AppController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        switch ($action) {
+            case 'index':
+                return true;
+            case 'add':
+                return $this->requireLogin($request);
+            case 'edit':
+            case 'save':
+            case 'delete':
+                if (!$this->requireLogin($request)) {
+                    return false;
+                }
+                $id = (int)$request->value('id');
+                if ($id === 0) {
+                    return $action === 'save';
+                }
+                $review = Review::getOne($id);
+                return $review === null || $this->canManage($review);
+            default:
+                return false;
+        }
+    }
+
     public function index(Request $request): Response
     {
         $recordId = (int)$request->value('recordId');
@@ -51,8 +75,10 @@ class ReviewController extends BaseController
         $id = (int)$request->post('id');
         $review = $id > 0 ? $this->getReviewOr404($id) : new Review();
 
+        if ($review->getUserId() === null) {
+            $review->setUserId($this->user->getId());
+        }
         $review->setRecordId((int)$request->post('recordId') ?: null);
-        $review->setAuthor(trim((string)$request->post('author')));
         $rating = (string)$request->post('rating');
         $review->setRating(is_numeric($rating) ? (int)$rating : null);
         $review->setText(trim((string)$request->post('text')));
@@ -101,6 +127,11 @@ class ReviewController extends BaseController
         return $this->redirect($this->url('review.index'));
     }
 
+    private function canManage(Review $review): bool
+    {
+        return $this->isAdmin() || $review->getUserId() === $this->user->getId();
+    }
+
     private function getReviewOr404(int $id): Review
     {
         $review = Review::getOne($id);
@@ -118,10 +149,6 @@ class ReviewController extends BaseController
         $errors = [];
         if ($review->getRecordId() === null || Record::getOne($review->getRecordId()) === null) {
             $errors[] = 'Vyberte platňu, ku ktorej recenzia patrí.';
-        }
-        $author = $review->getAuthor();
-        if ($author === '' || mb_strlen($author) > 50) {
-            $errors[] = 'Meno autora je povinné a môže mať najviac 50 znakov.';
         }
         $rating = $review->getRating();
         if ($rating === null || $rating < 1 || $rating > 5) {

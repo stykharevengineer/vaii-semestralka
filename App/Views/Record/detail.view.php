@@ -2,6 +2,10 @@
 
 /** @var \App\Models\Record $record */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
+
+$isAdmin = $user->isLoggedIn() && $user->getRole() === \App\Models\User::ROLE_ADMIN;
+$canManage = fn($review) => $isAdmin || ($user->isLoggedIn() && $review->getUserId() === $user->getId());
 
 $reviews = $record->getReviews();
 $reviewCount = count($reviews);
@@ -41,35 +45,47 @@ $countLabel = match (true) {
 
         <p><?= nl2br(e($record->getDescription())) ?></p>
 
-        <div class="record-actions">
-            <a href="<?= $link->url('record.edit', ['id' => $record->getId()]) ?>" class="btn btn-outline">Upraviť platňu</a>
-        </div>
+        <?php if ($isAdmin) { ?>
+            <div class="record-actions">
+                <a href="<?= $link->url('record.edit', ['id' => $record->getId()]) ?>" class="btn btn-outline">Upraviť platňu</a>
+            </div>
+        <?php } ?>
     </div>
 </article>
 
 <section class="reviews" id="recenzie">
 
-    <form class="review-form card" action="<?= $link->url('review.save') ?>" method="post">
-        <h2>Pridať recenziu</h2>
-        <input type="hidden" name="recordId" value="<?= $record->getId() ?>">
-        <input type="hidden" name="from" value="record">
+    <?php if ($user->isLoggedIn()) { ?>
+        <form class="review-form card" action="<?= $link->url('review.save') ?>" method="post">
+            <h2>Pridať recenziu</h2>
+            <input type="hidden" name="recordId" value="<?= $record->getId() ?>">
+            <input type="hidden" name="from" value="record">
 
-        <label for="review-author" class="form-label">Autor</label>
-        <input type="text" id="review-author" name="author" maxlength="50" required>
+            <p class="muted">Recenziu pridávate ako <strong><?= e($user->getName()) ?></strong>.</p>
 
-        <fieldset class="rating-input">
-            <legend>Hodnotenie</legend>
-            <?php for ($i = 1; $i <= 5; $i++) { ?>
-                <label><input type="radio" name="rating" value="<?= $i ?>" required> <?= $i ?> ★</label>
-            <?php } ?>
-        </fieldset>
+            <fieldset class="rating-input">
+                <legend>Hodnotenie</legend>
+                <?php for ($i = 1; $i <= 5; $i++) { ?>
+                    <label><input type="radio" name="rating" value="<?= $i ?>" required> <?= $i ?> ★</label>
+                <?php } ?>
+            </fieldset>
 
-        <label for="review-text" class="form-label">Text recenzie</label>
-        <textarea id="review-text" name="text" rows="5" minlength="5" maxlength="1000" required
-                  placeholder="Napíšte, čo si o platni myslíte…"></textarea>
+            <label for="review-text" class="form-label">Text recenzie</label>
+            <textarea id="review-text" name="text" rows="5" minlength="5" maxlength="1000" required
+                      placeholder="Napíšte, čo si o platni myslíte…"></textarea>
 
-        <button type="submit" class="btn btn-primary">Odoslať recenziu</button>
-    </form>
+            <button type="submit" class="btn btn-primary">Odoslať recenziu</button>
+        </form>
+    <?php } else { ?>
+        <div class="review-form card">
+            <h2>Pridať recenziu</h2>
+            <p>Recenzie môžu pridávať len prihlásení používatelia.</p>
+            <div class="form-buttons">
+                <a href="<?= $link->url('auth.login') ?>" class="btn btn-primary">Prihlásiť sa</a>
+                <a href="<?= $link->url('auth.register') ?>" class="btn btn-outline">Registrácia</a>
+            </div>
+        </div>
+    <?php } ?>
 
     <div class="review-list">
         <div class="review-list-head">
@@ -89,16 +105,18 @@ $countLabel = match (true) {
                         <span class="muted">· <?= $review->getFormattedDate() ?></span>
                         <span class="stars"><?= $review->getStars() ?></span>
                     </div>
-                    <div class="review-actions">
-                        <a href="<?= $link->url('review.edit', ['id' => $review->getId(), 'from' => 'record']) ?>"
-                           class="btn btn-small btn-outline">Upraviť</a>
-                        <form method="post" action="<?= $link->url('review.delete') ?>"
-                              data-confirm="Naozaj chcete zmazať recenziu od <?= e($review->getAuthor()) ?>?">
-                            <input type="hidden" name="id" value="<?= $review->getId() ?>">
-                            <input type="hidden" name="from" value="record">
-                            <button type="submit" class="btn btn-small btn-danger">Zmazať</button>
-                        </form>
-                    </div>
+                    <?php if ($canManage($review)) { ?>
+                        <div class="review-actions">
+                            <a href="<?= $link->url('review.edit', ['id' => $review->getId(), 'from' => 'record']) ?>"
+                               class="btn btn-small btn-outline">Upraviť</a>
+                            <form method="post" action="<?= $link->url('review.delete') ?>"
+                                  data-confirm="Naozaj chcete zmazať recenziu od <?= e($review->getAuthor()) ?>?">
+                                <input type="hidden" name="id" value="<?= $review->getId() ?>">
+                                <input type="hidden" name="from" value="record">
+                                <button type="submit" class="btn btn-small btn-danger">Zmazať</button>
+                            </form>
+                        </div>
+                    <?php } ?>
                 </header>
                 <p><?= nl2br(e($review->getText())) ?></p>
             </article>

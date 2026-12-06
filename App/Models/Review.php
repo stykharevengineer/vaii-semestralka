@@ -8,7 +8,7 @@ class Review extends Model
 {
     protected ?int $id = null;
     protected ?int $recordId = null;
-    protected ?string $author = null;
+    protected ?int $userId = null;
     protected ?int $rating = null;
     protected ?string $text = null;
     protected ?string $createdAt = null;
@@ -33,14 +33,24 @@ class Review extends Model
         return $this->getOneRelated(Record::class);
     }
 
-    public function getAuthor(): ?string
+    public function getUserId(): ?int
     {
-        return $this->author;
+        return $this->userId;
     }
 
-    public function setAuthor(string $author): void
+    public function setUserId(?int $userId): void
     {
-        $this->author = $author;
+        $this->userId = $userId;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->getOneRelated(User::class);
+    }
+
+    public function getAuthor(): string
+    {
+        return $this->getUser()?->getLogin() ?? '';
     }
 
     public function getRating(): ?int

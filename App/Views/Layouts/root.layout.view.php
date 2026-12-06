@@ -5,6 +5,7 @@
 /** @var \Framework\Support\LinkGenerator $link */
 
 $currentUrl = $link->url([]);
+$isAdmin = $user->isLoggedIn() && $user->getRole() === \App\Models\User::ROLE_ADMIN;
 ?>
 <!DOCTYPE html>
 <html lang="sk">
@@ -52,7 +53,7 @@ $currentUrl = $link->url([]);
                        class="<?= str_starts_with($currentUrl, $link->url('review.index')) ? 'active' : '' ?>">Recenzie</a>
                 </li>
                 <li><a href="#">Interpreti</a></li>
-                <?php if ($user->isLoggedIn()) { ?>
+                <?php if ($isAdmin) { ?>
                     <li>
                         <a href="<?= $link->url('admin.index') ?>"
                            class="<?= $currentUrl === $link->url('admin.index') ? 'active' : '' ?>">Administrácia</a>
@@ -62,11 +63,13 @@ $currentUrl = $link->url([]);
 
             <div class="user-box">
                 <?php if ($user->isLoggedIn()) { ?>
-                    <span class="username">👤 <?= e($user->getName()) ?></span>
+                    <span class="username">👤 <?= e($user->getName()) ?>
+                        <span class="role-badge"><?= $isAdmin ? 'správca' : 'používateľ' ?></span>
+                    </span>
                     <a href="<?= $link->url('auth.logout') ?>" class="btn btn-outline">Odhlásiť sa</a>
                 <?php } else { ?>
-                    <a href="<?= App\Configuration::LOGIN_URL ?>" class="btn btn-outline">Prihlásiť sa</a>
-                    <a href="#" class="btn btn-primary">Registrácia</a>
+                    <a href="<?= $link->url('auth.login') ?>" class="btn btn-outline">Prihlásiť sa</a>
+                    <a href="<?= $link->url('auth.register') ?>" class="btn btn-primary">Registrácia</a>
                 <?php } ?>
             </div>
         </nav>

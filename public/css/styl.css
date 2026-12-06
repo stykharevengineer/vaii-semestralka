@@ -672,6 +672,33 @@ h1, h2 {
     color: var(--danger);
 }
 
+.role-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+}
+
+.auth-page {
+    max-width: 420px;
+    margin: 20px auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 2rem;
+}
+
 @media (max-width: 700px) {
     .data-table thead {
         display: none;
@@ -712,5 +739,13 @@ h1, h2 {
     .toolbar-field,
     .catalog-toolbar .btn {
         width: 100%;
+    }
+
+    .hide-mobile {
+        display: none !important;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
     }
 }

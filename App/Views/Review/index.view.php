@@ -4,11 +4,17 @@
 /** @var \App\Models\Record[] $records */
 /** @var int $selectedRecordId */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
+
+$isAdmin = $user->isLoggedIn() && $user->getRole() === \App\Models\User::ROLE_ADMIN;
+$canManage = fn($review) => $isAdmin || ($user->isLoggedIn() && $review->getUserId() === $user->getId());
 ?>
 
 <div class="page-head">
     <h1>Recenzie</h1>
-    <a href="<?= $link->url('review.add', ['recordId' => $selectedRecordId ?: null]) ?>" class="btn btn-primary">+ Pridať recenziu</a>
+    <?php if ($user->isLoggedIn()) { ?>
+        <a href="<?= $link->url('review.add', ['recordId' => $selectedRecordId ?: null]) ?>" class="btn btn-primary">+ Pridať recenziu</a>
+    <?php } ?>
 </div>
 
 <form method="get" action="<?= $link->url('review.index') ?>" class="filter-form card">
@@ -52,17 +58,21 @@
                 <td data-label="Hodnotenie"><span class="stars"><?= $review->getStars() ?></span></td>
                 <td data-label="Recenzia" class="review-text-cell"><?= e($review->getText()) ?></td>
                 <td data-label="Dátum"><?= $review->getFormattedDate() ?></td>
-                <td>
-                    <div class="table-actions">
-                        <a href="<?= $link->url('review.edit', ['id' => $review->getId()]) ?>"
-                           class="btn btn-small btn-outline">Upraviť</a>
-                        <form method="post" action="<?= $link->url('review.delete') ?>"
-                              data-confirm="Naozaj chcete zmazať recenziu od <?= e($review->getAuthor()) ?>?">
-                            <input type="hidden" name="id" value="<?= $review->getId() ?>">
-                            <button type="submit" class="btn btn-small btn-danger">Zmazať</button>
-                        </form>
-                    </div>
-                </td>
+                <?php if ($canManage($review)) { ?>
+                    <td data-label="Akcie">
+                        <div class="table-actions">
+                            <a href="<?= $link->url('review.edit', ['id' => $review->getId()]) ?>"
+                               class="btn btn-small btn-outline">Upraviť</a>
+                            <form method="post" action="<?= $link->url('review.delete') ?>"
+                                  data-confirm="Naozaj chcete zmazať recenziu od <?= e($review->getAuthor()) ?>?">
+                                <input type="hidden" name="id" value="<?= $review->getId() ?>">
+                                <button type="submit" class="btn btn-small btn-danger">Zmazať</button>
+                            </form>
+                        </div>
+                    </td>
+                <?php } else { ?>
+                    <td class="hide-mobile"></td>
+                <?php } ?>
             </tr>
         <?php } ?>
         </tbody>

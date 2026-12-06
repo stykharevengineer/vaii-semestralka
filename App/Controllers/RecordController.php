@@ -2,61 +2,50 @@
 
 namespace App\Controllers;
 
+use App\Core\AppController;
 use App\Models\Record;
-use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
-/**
- * Kontrolér pre vinylové platne – CRUD operácie (zoznam, detail, pridanie, úprava, zmazanie).
- * (vygenerované pomocou AI)
- */
-class RecordController extends BaseController
+class RecordController extends AppController
 {
-    /**
-     * READ – zoznam všetkých platní (katalóg).
-     */
+    public function authorize(Request $request, string $action): bool
+    {
+        return match ($action) {
+            'index', 'detail' => true,
+            'add', 'edit', 'save', 'delete' => $this->requireLogin($request) && $this->isAdmin(),
+            default => false,
+        };
+    }
+
     public function index(Request $request): Response
     {
         $records = Record::getAll(orderBy: '`title` asc');
         return $this->html(['records' => $records]);
     }
 
-    /**
-     * READ – detail jednej platne.
-     */
     public function detail(Request $request): Response
     {
         $record = $this->getRecordOr404((int)$request->value('id'));
         return $this->html(['record' => $record]);
     }
 
-    /**
-     * CREATE – zobrazí prázdny formulár.
-     */
     public function add(Request $request): Response
     {
         return $this->html(['record' => new Record(), 'errors' => []], 'form');
     }
 
-    /**
-     * UPDATE – zobrazí formulár predvyplnený údajmi platne.
-     */
     public function edit(Request $request): Response
     {
         $record = $this->getRecordOr404((int)$request->value('id'));
         return $this->html(['record' => $record, 'errors' => []], 'form');
     }
 
-    /**
-     * CREATE / UPDATE – uloží údaje z formulára do databázy.
-     * Ak je v skrytom poli id, ide o úpravu, inak o novú platňu.
-     */
     public function save(Request $request): Response
     {
         if (!$request->isPost()) {
-            throw new HttpException(405); // Method Not Allowed
+            throw new HttpException(405);
         }
 
         $id = (int)$request->post('id');
@@ -71,18 +60,13 @@ class RecordController extends BaseController
 
         $errors = $this->validate($record);
         if (count($errors) > 0) {
-            // formulár sa zobrazí znova s chybami a so zadanými údajmi
             return $this->html(['record' => $record, 'errors' => $errors], 'form');
         }
 
         $record->save();
-        // Post/Redirect/Get – po uložení presmerujeme na zoznam s aktuálnymi údajmi
         return $this->redirect($this->url('record.index'));
     }
 
-    /**
-     * DELETE – zmaže platňu z databázy.
-     */
     public function delete(Request $request): Response
     {
         if (!$request->isPost()) {
@@ -94,9 +78,6 @@ class RecordController extends BaseController
         return $this->redirect($this->url('record.index'));
     }
 
-    /**
-     * Načíta platňu podľa id, ak neexistuje, zobrazí chybu 404.
-     */
     private function getRecordOr404(int $id): Record
     {
         $record = Record::getOne($id);
@@ -106,10 +87,6 @@ class RecordController extends BaseController
         return $record;
     }
 
-    /**
-     * Základná kontrola údajov z formulára.
-     * @return string[] zoznam chýb (prázdne pole = všetko v poriadku)
-     */
     private function validate(Record $record): array
     {
         $errors = [];

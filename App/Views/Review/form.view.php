@@ -5,6 +5,7 @@
 /** @var string[] $errors */
 /** @var string $from */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 
 $backUrl = $from === 'record' && $review->getRecordId()
     ? $link->url('record.detail', ['id' => $review->getRecordId()])
@@ -13,6 +14,7 @@ $backUrl = $from === 'record' && $review->getRecordId()
 
 <div class="form-page">
     <h1><?= $review->getId() ? 'Úprava recenzie' : 'Nová recenzia' ?></h1>
+    <p class="muted">Autor: <strong><?= e($review->getId() ? $review->getAuthor() : $user->getName()) ?></strong></p>
 
     <?php if (count($errors) > 0) { ?>
         <div class="alert">
@@ -36,24 +38,15 @@ $backUrl = $from === 'record' && $review->getRecordId()
             <?php } ?>
         </select>
 
-        <div class="form-row">
-            <div>
-                <label for="author" class="form-label">Autor</label>
-                <input type="text" id="author" name="author" maxlength="50" required
-                       value="<?= e($review->getAuthor()) ?>">
-            </div>
-            <div>
-                <label for="rating" class="form-label">Hodnotenie</label>
-                <select id="rating" name="rating" required>
-                    <option value="">–</option>
-                    <?php for ($i = 5; $i >= 1; $i--) { ?>
-                        <option value="<?= $i ?>" <?= $i === $review->getRating() ? 'selected' : '' ?>>
-                            <?= str_repeat('★', $i) ?> (<?= $i ?>)
-                        </option>
-                    <?php } ?>
-                </select>
-            </div>
-        </div>
+        <label for="rating" class="form-label">Hodnotenie</label>
+        <select id="rating" name="rating" required>
+            <option value="">–</option>
+            <?php for ($i = 5; $i >= 1; $i--) { ?>
+                <option value="<?= $i ?>" <?= $i === $review->getRating() ? 'selected' : '' ?>>
+                    <?= str_repeat('★', $i) ?> (<?= $i ?>)
+                </option>
+            <?php } ?>
+        </select>
 
         <label for="text" class="form-label">Text recenzie</label>
         <textarea id="text" name="text" rows="5" minlength="5" maxlength="1000" required><?= e($review->getText()) ?></textarea>
